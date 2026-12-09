@@ -2,20 +2,43 @@
 
 This plugin parses BBVA Excel statement files with multi-language support (Italian and Spanish) to be used with GNU Cash, HomeBank, or other financial software.
 
+## Project history
+
+This project continues [ofxstatement-bbva](https://github.com/3v1n0/ofxstatement-bbva)
+by Marco Trevisan ([@3v1n0](https://github.com/3v1n0)), who created the plugin for
+Spanish BBVA statements. In September 2025 Italian support and modern packaging were
+proposed upstream ([3v1n0/ofxstatement-bbva#1](https://github.com/3v1n0/ofxstatement-bbva/pull/1)),
+but the original project is no longer maintained, so the work continues here under a
+new name, the same way as [ofxstatement-paypal-2](https://github.com/Alfystar/ofxstatement-paypal-2).
+
+The full commit history is kept, Marco stays among the authors, and the plugin names
+(`bbva`, `bbva-pdf`) are unchanged, so existing configurations keep working.
+
+### Switching from `ofxstatement-bbva`
+
+Both packages register the same plugin names, so uninstall the old one first:
+
+```bash
+pip3 uninstall ofxstatement-bbva
+pip3 install ofxstatement-bbva-2
+```
+
+Your `ofxstatement` configuration does not need any change.
+
 ## Installation
 
 You can install the plugin as usual from pip or directly from the downloaded source
 
 ### pip
 ```bash
-pip3 install --user ofxstatement-bbva
+pip3 install --user ofxstatement-bbva-2
 ```
 
 ### From source
 
 ```bash
-git clone https://github.com/3v1n0/ofxstatement-bbva.git
-cd ofxstatement-bbva
+git clone https://github.com/Alfystar/ofxstatement-bbva-2.git
+cd ofxstatement-bbva-2
 
 # Install pipenv if not already installed
 pip3 install --user pipenv
@@ -37,8 +60,8 @@ pipenv run python -m build --sdist --wheel
 If you prefer not to use pipenv:
 
 ```bash
-git clone https://github.com/3v1n0/ofxstatement-bbva.git
-cd ofxstatement-bbva
+git clone https://github.com/Alfystar/ofxstatement-bbva-2.git
+cd ofxstatement-bbva-2
 python3 -m venv .venv
 source .venv/bin/activate  # On Windows use: .venv\Scripts\activate
 pip install -e .
@@ -104,6 +127,11 @@ The plugin currently supports Excel files (.xlsx) in this language:
 - Spanish
 - Italian
 
+Both the website export and the mobile app export (amounts like `-90.8 EUR`, without a
+separate currency column) are recognised.
+
+Python 3.11 or newer is required, as for ofxstatement 0.9.4.
+
 ### Loading Historical Data
 
 BBVA website only allows downloading Excel statements for the last year. However, it's also possible to get old statement files in PDF format and convert these using the experimental PDF plugin:
@@ -167,6 +195,13 @@ Contributions are welcome! Please feel free to submit a Pull Request. When contr
 3. Make your changes
 4. Add tests if applicable
 5. Submit a pull request
+
+## Reporting a problem
+
+Please open an issue on [GitHub](https://github.com/Alfystar/ofxstatement-bbva-2/issues).
+If you can, attach a statement with personal data masked: replace names and account
+numbers, but keep the layout, the column headers and the transaction labels exactly as
+BBVA writes them.
 
 ## License
 

@@ -2,7 +2,7 @@ import os
 
 from ofxstatement.ui import UI
 
-from ofxstatement.plugins.bbva import BBVAPlugin
+from ofxstatement_bbva_2.bbva import BBVAPlugin
 
 
 def test_bbva() -> None:

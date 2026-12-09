@@ -6,7 +6,7 @@ name = "pypi"
 [packages]
 ofxstatement = ">=0.6.0"
 openpyxl = ">=3.0.0"
-ofxstatement-bbva = {editable = true, path = "."}
+ofxstatement-bbva-2 = {editable = true, path = "."}
 
 [dev-packages]
 mypy = "*"

@@ -21,7 +21,7 @@ from typing import Any, Iterable, Optional
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger("BBVA")
 
-GITHUB_URL = "https://github.com/3v1n0/ofxstatement-bbva/issues"
+GITHUB_URL = "https://github.com/Alfystar/ofxstatement-bbva-2/issues"
 
 # Exact match mappings
 TYPE_MAPPING = {
