@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ofxstatement-bbva-2"
-version = "0.5.0"
+version = "1.0.0"
 description = "BBVA plugin for ofxstatement with multi-language support (Italian/Spanish)"
 authors = [
   { name="Marco Trevisan", email="mail@3v1n0.net" },
