@@ -275,6 +275,27 @@ class BBVAParser(StatementParser):
 
         return super().parse_value(value, field)
 
+    def memo_details(self, description, concept, type_source, movement) -> Any:
+        """The free text after the [(type)-(movement)] prefix of the memo.
+
+        Normally the Osservazioni/Observaciones column. Since December 2026
+        BBVA exports leave it empty; the merchant (e.g. 'Amazon luxembourg
+        lu') is then only in the Parola chiave/Concepto column, which is used
+        instead unless it is already in the prefix. A non-empty description
+        is kept verbatim, so memos (and the transaction ids generated from
+        them) of older exports do not change.
+        """
+        if isinstance(description, str) and not description.strip():
+            description = None
+        if description is not None:
+            return description
+        if isinstance(concept, str) and concept.strip():
+            concept = self.strip_spaces(concept)
+            seen = {(v or "").strip().lower() for v in (type_source, movement)}
+            if concept.lower() not in seen:
+                return concept
+        return ""
+
     def get_transaction_type(self, concept, movement) -> tuple:
         concept = (concept or "").strip()
         movement = (movement or "").strip()
@@ -318,7 +339,10 @@ class BBVAParser(StatementParser):
 
         (stat_line.trntype, type_source) = self.get_transaction_type(concept, movement)
 
-        stat_line.memo = f"[({type_source})-({movement})] {description}"
+        stat_line.memo = (
+            f"[({type_source})-({movement})] "
+            f"{self.memo_details(description, concept, type_source, movement)}"
+        )
 
         currency = self.parse_value(self.get_field_record(cells, self.fields.CURRENCY), "currency")
         if not currency and inline_currency:
